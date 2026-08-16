@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signature Verification – Verifies Digital Signatures</title>
+  <meta name="description" content="AI-Powered Convolutional Neural Network (CNN) web application that analyzes and classifies handwritten digital signatures as Genuine or Forged with high precision confidence scores.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Glow & Grid -->
+  <div class="bg-grid-pattern"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Main Navigation -->
+  <header class="main-nav">
+    <div class="container nav-content">
+      <div class="brand-wrapper">
+        <div class="brand-icon">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SigVerify<span class="brand-accent">.AI</span></span>
+          <span class="brand-subtitle">CNN Biometric Intelligence</span>
+        </div>
+      </div>
+      
+      <div class="nav-badges">
+        <div class="status-badge" id="api-status-badge">
+          <span class="pulse-dot"></span>
+          <span class="badge-text" id="status-text">Serverless AI Ready</span>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-btn" title="View Source on GitHub">
+          <i data-lucide="github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container text-center">
+      <div class="hero-pill">
+        <i data-lucide="sparkles"></i>
+        <span>Deep Convolutional Neural Network Classifier</span>
+      </div>
+      <h1 class="hero-title">
+        Signature Verification
+        <span class="gradient-text">Verifies Digital Signatures</span>
+      </h1>
+      <p class="hero-desc">
+        Upload a handwritten signature or draw on the interactive canvas. Our serverless CNN model extracts stroke curvature, pressure dynamics, and edge morphology to detect genuine vs forged signatures in milliseconds.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main App Container -->
+  <main class="container main-content">
+    <div class="app-layout-grid">
+      
+      <!-- Left Column: Input Panel -->
+      <section class="card input-card glass-panel" aria-label="Signature Input">
+        <div class="card-header">
+          <div class="header-icon-badge">
+            <i data-lucide="pen-tool"></i>
+          </div>
+          <div>
+            <h2 class="card-title">1. Input Signature</h2>
+            <p class="card-desc">Choose an upload method or draw directly below</p>
+          </div>
+        </div>
+
+        <!-- Input Mode Tabs -->
+        <div class="tab-selector" role="tablist">
+          <button class="tab-btn active" id="tab-upload" role="tab" aria-selected="true" data-tab="upload-panel">
+            <i data-lucide="upload-cloud"></i>
+            <span>Upload Image</span>
+          </button>
+          <button class="tab-btn" id="tab-draw" role="tab" aria-selected="false" data-tab="draw-panel">
+            <i data-lucide="edit-3"></i>
+            <span>Draw Signature</span>
+          </button>
+          <button class="tab-btn" id="tab-samples" role="tab" aria-selected="false" data-tab="samples-panel">
+            <i data-lucide="layers"></i>
+            <span>Sample Presets</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Upload File -->
+        <div class="tab-pane active" id="upload-panel">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop signature image here or click to browse">
+            <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="visually-hidden">
+            <div class="dropzone-inner" id="dropzone-placeholder">
+              <div class="dropzone-icon">
+                <i data-lucide="image-plus"></i>
+              </div>
+              <h3 class="dropzone-title">Drag & Drop Signature Image</h3>
+              <p class="dropzone-subtitle">Supports PNG, JPG, JPEG, WEBP (Max 10MB)</p>
+              <button type="button" class="btn btn-secondary" id="browse-btn">
+                <i data-lucide="folder-open"></i>
+                <span>Browse Files</span>
+              </button>
+            </div>
+            
+            <!-- Uploaded Preview -->
+            <div class="preview-container hidden" id="upload-preview-container">
+              <img id="upload-preview-img" src="" alt="Uploaded Signature Preview">
+              <button type="button" class="remove-preview-btn" id="remove-upload-btn" title="Remove image">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Draw on Canvas -->
+        <div class="tab-pane" id="draw-panel">
+          <div class="canvas-wrapper">
+            <canvas id="signature-pad" width="500" height="240"></canvas>
+            <div class="canvas-placeholder-text" id="canvas-hint">
+              <i data-lucide="pen"></i>
+              <span>Sign your name here with mouse, touch, or stylus</span>
+            </div>
+          </div>
+          <div class="canvas-controls">
+            <div class="canvas-tools">
+              <label for="stroke-width-select" class="tool-label">Stroke:</label>
+              <select id="stroke-width-select" class="select-input">
+                <option value="2.5">Thin (2.5px)</option>
+                <option value="3.5" selected>Medium (3.5px)</option>
+                <option value="5.0">Thick (5.0px)</option>
+              </select>
+            </div>
+            <div class="canvas-actions">
+              <button type="button" class="btn-sm btn-ghost" id="undo-canvas-btn" title="Undo last stroke">
+                <i data-lucide="undo-2"></i>
+                <span>Undo</span>
+              </button>
+              <button type="button" class="btn-sm btn-ghost" id="clear-canvas-btn" title="Clear canvas">
+                <i data-lucide="trash-2"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Sample Presets -->
+        <div class="tab-pane" id="samples-panel">
+          <p class="samples-instruction">Select a pre-configured genuine or forged signature to test the CNN classifier instantly:</p>
+          <div class="samples-grid">
+            <div class="sample-card" data-sample="genuine1" role="button" tabindex="0">
+              <div class="sample-badge genuine-badge">Genuine #1</div>
+              <div class="sample-img-box">
+                <img src="/static/samples/genuine_sample_1.png" alt="Genuine Signature 1">
+              </div>
+              <span class="sample-caption">Fluid Cursive Loop</span>
+            </div>
+
+            <div class="sample-card" data-sample="genuine2" role="button" tabindex="0">
+              <div class="sample-badge genuine-badge">Genuine #2</div>
+              <div class="sample-img-box">
+                <img src="/static/samples/genuine_sample_2.png" alt="Genuine Signature 2">
+              </div>
+              <span class="sample-caption">Sharp Monogram</span>
+            </div>
+
+            <div class="sample-card" data-sample="forged1" role="button" tabindex="0">
+              <div class="sample-badge forged-badge">Forged #1</div>
+              <div class="sample-img-box">
+                <img src="/static/samples/forged_sample_1.png" alt="Forged Signature 1">
+              </div>
+              <span class="sample-caption">Skilled Tremor Forgery</span>
+            </div>
+
+            <div class="sample-card" data-sample="forged2" role="button" tabindex="0">
+              <div class="sample-badge forged-badge">Forged #2</div>
+              <div class="sample-img-box">
+                <img src="/static/samples/forged_sample_2.png" alt="Forged Signature 2">
+              </div>
+              <span class="sample-caption">Traced Hesitation Forgery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-footer">
+          <button type="button" class="btn btn-primary btn-glow w-100" id="verify-btn" disabled>
+            <i data-lucide="cpu"></i>
+            <span>Verify Signature</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-btn">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Verification Results & Analysis -->
+      <section class="card results-card glass-panel" aria-label="Verification Results">
+        <div class="card-header">
+          <div class="header-icon-badge">
+            <i data-lucide="activity"></i>
+          </div>
+          <div>
+            <h2 class="card-title">2. Verification Intelligence</h2>
+            <p class="card-desc">Real-time CNN prediction & biometric analysis</p>
+          </div>
+        </div>
+
+        <!-- State 1: Idle State -->
+        <div class="result-state-view" id="state-idle">
+          <div class="empty-state">
+            <div class="radar-scan-box">
+              <div class="radar-line"></div>
+              <i data-lucide="scan-line"></i>
+            </div>
+            <h3>Awaiting Signature</h3>
+            <p>Upload a file, draw on the pad, or select a sample preset, then click <strong>Verify Signature</strong> to begin AI analysis.</p>
+          </div>
+        </div>
+
+        <!-- State 2: Analyzing / Loading State -->
+        <div class="result-state-view hidden" id="state-loading">
+          <div class="loading-state">
+            <div class="ai-processing-spinner">
+              <div class="spinner-ring"></div>
+              <div class="spinner-ring-inner"></div>
+              <i data-lucide="binary" class="spinner-icon"></i>
+            </div>
+            <h3 class="loading-title">Analyzing Stroke Morphology...</h3>
+            <p class="loading-subtitle">Executing 3-Stage Preprocessing & CNN Tensor Forward Pass</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="analysis-progress"></div>
+            </div>
+            <div class="loading-steps-list">
+              <div class="step-item active"><i data-lucide="check-circle-2"></i> Grayscale & Adaptive Inversion</div>
+              <div class="step-item active"><i data-lucide="check-circle-2"></i> Bounding Box & 128x128 Normalization</div>
+              <div class="step-item in-progress"><i data-lucide="loader"></i> CNN Convolution & Softmax Inference</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- State 3: Complete Results View -->
+        <div class="result-state-view hidden" id="state-result">
+          
+          <!-- Primary Verdict Banner -->
+          <div class="verdict-banner" id="verdict-banner">
+            <div class="verdict-icon-box" id="verdict-icon">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="verdict-info">
+              <span class="verdict-sub">AI Verification Result</span>
+              <h3 class="verdict-title" id="verdict-title">Genuine Signature</h3>
+            </div>
+            <div class="verdict-speed" id="verdict-speed">
+              <i data-lucide="zap"></i>
+              <span id="speed-val">38ms</span>
+            </div>
+          </div>
+
+          <!-- Confidence Gauge Box -->
+          <div class="confidence-gauge-box">
+            <div class="gauge-header">
+              <span class="gauge-label">CNN Prediction Confidence</span>
+              <span class="gauge-score" id="confidence-percentage">0.00%</span>
+            </div>
+            
+            <div class="confidence-bar-track">
+              <div class="confidence-bar-value" id="confidence-bar-fill" style="width: 0%;"></div>
+            </div>
+
+            <!-- Probability Distribution Split -->
+            <div class="probability-split-grid">
+              <div class="prob-chip genuine-prob-chip">
+                <span class="prob-name">Genuine Probability</span>
+                <span class="prob-num" id="prob-genuine-val">0.0%</span>
+              </div>
+              <div class="prob-chip forged-prob-chip">
+                <span class="prob-name">Forged Probability</span>
+                <span class="prob-num" id="prob-forged-val">0.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Morphological Feature Cards -->
+          <div class="features-analysis-section">
+            <h4 class="section-subtitle">
+              <i data-lucide="microscope"></i>
+              <span>Biometric Feature Metrics</span>
+            </h4>
+            <div class="feature-metrics-grid">
+              <div class="metric-card">
+                <span class="metric-title">Stroke Fluidity</span>
+                <span class="metric-value" id="metric-smoothness">Consistent</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-title">Aspect Ratio</span>
+                <span class="metric-value" id="metric-aspect">2.41</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-title">Ink Density</span>
+                <span class="metric-value" id="metric-density">14.8%</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-title">Active Pixels</span>
+                <span class="metric-value" id="metric-pixels">2,420 px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Preprocessing Pipeline Accordion -->
+          <div class="inspector-section">
+            <div class="inspector-header" id="inspector-toggle" role="button" tabindex="0">
+              <div class="inspector-title">
+                <i data-lucide="eye"></i>
+                <span>Computer Vision Pipeline Inspector</span>
+              </div>
+              <i data-lucide="chevron-down" class="inspector-chevron" id="inspector-chevron"></i>
+            </div>
+            
+            <div class="inspector-content collapsed" id="inspector-content">
+              <div class="pipeline-steps-grid">
+                <div class="pipeline-step-card">
+                  <span class="step-num">Step 1</span>
+                  <div class="step-img-box">
+                    <img id="vis-original" src="" alt="Original Signature">
+                  </div>
+                  <span class="step-label">Original Input</span>
+                </div>
+                <div class="pipeline-step-card">
+                  <span class="step-num">Step 2</span>
+                  <div class="step-img-box">
+                    <img id="vis-grayscale" src="" alt="Grayscale Inversion">
+                  </div>
+                  <span class="step-label">Grayscale Inverted</span>
+                </div>
+                <div class="pipeline-step-card">
+                  <span class="step-num">Step 3</span>
+                  <div class="step-img-box">
+                    <img id="vis-threshold" src="" alt="Otsu Binarization">
+                  </div>
+                  <span class="step-label">Otsu Binarized</span>
+                </div>
+                <div class="pipeline-step-card">
+                  <span class="step-num">Step 4</span>
+                  <div class="step-img-box">
+                    <img id="vis-128" src="" alt="128x128 Normalized CNN Input">
+                  </div>
+                  <span class="step-label">128×128 Tensor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report Export & Retest -->
+          <div class="results-actions">
+            <button type="button" class="btn btn-secondary w-100" id="download-report-btn">
+              <i data-lucide="file-check"></i>
+              <span>Download Verification Certificate</span>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+    </div>
+
+    <!-- How the AI Model Works Section -->
+    <section class="how-it-works-section">
+      <div class="section-heading text-center">
+        <h2 class="section-title">How the CNN Verification Model Works</h2>
+        <p class="section-desc">Production-grade biometric verification pipeline running on Vercel Serverless Architecture</p>
+      </div>
+
+      <div class="steps-cards-grid">
+        <div class="tech-step-card">
+          <div class="step-icon-badge">01</div>
+          <h3 class="tech-step-title">Preprocessing & Normalization</h3>
+          <p class="tech-step-desc">Removes paper grain, background noise, and uneven lighting via contrast stretching and Otsu binarization. Crops bounding boxes to standardize scale.</p>
+        </div>
+
+        <div class="tech-step-card">
+          <div class="step-icon-badge">02</div>
+          <h3 class="tech-step-title">Convolutional Feature Maps</h3>
+          <p class="tech-step-desc">Three sequential Conv2D + MaxPool2D layers capture stroke curvatures, micro-hesitations, sharp terminal flicks, and pen-lift coordinates.</p>
+        </div>
+
+        <div class="tech-step-card">
+          <div class="step-icon-badge">03</div>
+          <h3 class="tech-step-title">Global Pooling & Softmax</h3>
+          <p class="tech-step-desc">Global spatial average pooling compresses convolutional maps, merging with gradient descriptors through dense layers to output authentic probabilities.</p>
+        </div>
+
+        <div class="tech-step-card">
+          <div class="step-icon-badge">04</div>
+          <h3 class="tech-step-title">Serverless API Execution</h3>
+          <p class="tech-step-desc">Optimized Python serverless function on Vercel delivers sub-100ms cold starts and immediate inference without managing a 24/7 dedicated server.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span class="footer-brand">SigVerify<span class="brand-accent">.AI</span></span>
+        <span class="footer-copyright">© 2026 Signature Verification. Production-ready Vercel Serverless Deployment.</span>
+      </div>
+      <div class="footer-right">
+        <span class="deploy-pill"><i data-lucide="cloud-lightning"></i> Vercel Ready</span>
+        <span class="deploy-pill"><i data-lucide="git-branch"></i> GitHub Integrated</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/script.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
